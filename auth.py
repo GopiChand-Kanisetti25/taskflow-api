@@ -1,3 +1,8 @@
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
 from datetime import datetime, timedelta
 import bcrypt
 from fastapi import Depends, HTTPException
@@ -7,7 +12,7 @@ from sqlalchemy.orm import Session
 from database import get_db
 import models
 
-SECRET_KEY = "change-this-to-a-long-random-string"
+SECRET_KEY = os.getenv("SECRET_KEY")
 ALGORITHM = "HS256"
 EXPIRE_MINUTES = 60
 
